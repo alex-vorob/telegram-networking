@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!/.env.example
+.DS_Store
+secrets/
+data/
+backups/
+*.sqlite*
+*.pdf
+*.pem
+*.key
+*.p12
+
+# Local audit and release staging
+/.agents/
+/.codex/
+/.aws/
+/.github-upload/
+personal-telegram-qr.png

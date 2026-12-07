@@ -1,0 +1,37 @@
+services:
+  telegram-networking:
+    image: telegram-networking:local
+    build: .
+    container_name: telegram-networking
+    user: "${SERVICE_UID:-1000}:${SERVICE_GID:-100}"
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 60s
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    environment:
+      STATE_DIR: /data
+      BACKUP_DIR: /backups
+      SECRETS_DIR: /run/credentials
+      RESUME_PATH: /run/resources/resume.pdf
+      OWNER_USERNAME: "${OWNER_USERNAME:-}"
+      SHEET_ID: "${SHEET_ID:-}"
+      SHEET_TITLE: "${SHEET_TITLE:-}"
+      SPREADSHEET_ID: "${SPREADSHEET_ID:-}"
+    volumes:
+      - ./data:/data
+      - ./backups:/backups
+      - type: bind
+        source: "${CREDENTIALS_DIR:?Set CREDENTIALS_DIR to a temporary directory in memory}"
+        target: /run/credentials
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${RESUME_FILE:-./resume.pdf}"
+        target: /run/resources/resume.pdf
+        read_only: true
+        bind:
+          create_host_path: false

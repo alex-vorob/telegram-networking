@@ -1,0 +1,2 @@
+requests==2.32.5
+google-auth[requests]==2.42.1
